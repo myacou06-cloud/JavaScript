@@ -46,6 +46,26 @@ function moveShooter(event) {
 
     squares[shoterIndex].classList.add('shooter')
 }
+
+function checkGameOver() {
+    if (bombsRemoved.length === bombs.length){
+        endGame("Ви виграли")
+        return
+    }
+
+    if (bombs[bombs.length - 1] >= totalSquares - width){
+        endGame("Ви програли")
+        return
+    }
+}
+
+function endGame(message) {
+    alert(message)
+    clearInterval(timerId)
+    document.removeEventListener("keydown", moveShooter)
+    document.removeEventListener("keydown", shoot)
+}
+
 function shoot(event) {
     //console.log(event)
 
@@ -87,7 +107,7 @@ function shoot(event) {
 
     }, 100)
 }
-function removeBombs(params) {
+function removeBombs() {
     bombs.forEach((bombindex, i)=>{
         squares[bombindex].classList.remove('bomb')
     })
@@ -125,6 +145,10 @@ function moveBombs() {
     //3
 
     drawBombs()
+
+    //4
+
+    checkGameOver()
 }
 
 
